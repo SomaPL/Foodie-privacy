@@ -5,7 +5,7 @@ lang: pl
 
 # Polityka prywatności aplikacji Foodie
 
-**Wersja 1 · obowiązuje od 21 listopada 2026 r.**
+**Wersja 2 · obowiązuje od 1 grudnia 2026 r.**
 
 Foodie to aplikacja do przechowywania przepisów, planowania posiłków
 i tworzenia listy zakupów. Ta polityka wyjaśnia, jakie dane przetwarzamy,
@@ -33,6 +33,7 @@ aplikacja łączy się z internetem także bez konta, opisuje sekcja
 | Przepisy, zdjęcia przepisów, składniki, tagi, plany posiłków, lista zakupów, spiżarnia, cele kaloryczne, preferencje | Synchronizacja między Twoimi urządzeniami | wykonanie umowy — art. 6 ust. 1 lit. b RODO |
 | Alergie i dieta | Pomijanie w planie posiłków, których nie możesz jeść | Twoja wyraźna zgoda — art. 9 ust. 2 lit. a RODO |
 | Zdarzenia planowania posiłków i opinie (tylko uczestnicy badania) | Badanie do pracy magisterskiej | Twoja zgoda — art. 6 ust. 1 lit. a i art. 9 ust. 2 lit. a RODO |
+| Treść opinii i przepisy przekazywane modelowi językowemu (tylko uczestnicy badania) | Odczytanie preferencji z opinii i ułożenie planu w badaniu | Twoja zgoda — art. 6 ust. 1 lit. a i art. 9 ust. 2 lit. a RODO |
 
 **Alergie i dieta** to dane o zdrowiu. Pytamy o nie osobno i tylko
 wtedy, gdy chcesz z nich skorzystać. Przy koncie są synchronizowane jak
@@ -61,6 +62,36 @@ Rozpoznawanie tekstu ze zdjęcia przepisu działa **na urządzeniu**
 (Google ML Kit) — zdjęcie nie jest nigdzie wysyłane. Przypomnienia są
 planowane lokalnie.
 
+## Model językowy (AI)
+
+W badaniu (Ustawienia → Udział w badaniu) Foodie korzysta z modelu
+językowego do dwóch zadań:
+
+- **odczytanie opinii** — z opinii tekstowej model wyciąga preferencje,
+  np. „za ostre” albo „nie lubię grzybów”;
+- **ułożenie planu** — w jednym z wariantów badania model wybiera posiłki
+  spośród Twoich przepisów.
+
+Do modelu trafia tylko to, czego wymaga zadanie: przy opinii — jej treść,
+pora posiłku i nazwa przepisu; przy planie — nazwy przepisów z wartościami
+odżywczymi, czasem przygotowania, tagami i głównymi składnikami, cel
+kaloryczny, ostatnie posiłki i preferencje z Twojego profilu. Model nie
+dostaje adresu e-mail, identyfikatora konta, listy alergii ani diety.
+Przepisy, których nie możesz jeść, odrzucamy w aplikacji, zanim cokolwiek
+trafi do modelu, i sprawdzamy plan ponownie po jego odpowiedzi.
+
+Model działa **na komputerze badacza** (Ollama). Treść opinii nie trafia
+do żadnej innej firmy.
+
+Pośrednik między aplikacją a modelem nie zapisuje treści opinii ani
+odpowiedzi modelu. Zapisuje dane techniczne — czas, nazwę modelu, liczbę
+odczytanych preferencji i identyfikator konta (do dziennego limitu
+zapytań).
+
+Model działa tylko w badaniu, na komputerze badacza. Bez zgody badawczej
+opinie nie trafiają do modelu, a aplikacja zainstalowana z GitHuba nie
+łączy się z żadnym modelem.
+
 ## Czego nie robimy
 
 - Nie wyświetlamy reklam.
@@ -69,14 +100,11 @@ planowane lokalnie.
 - Nie podejmujemy wobec Ciebie zautomatyzowanych decyzji wywołujących
   skutki prawne.
 
-Planujemy asystenta AI, który zaproponuje plan posiłków. Zanim zostanie
-włączony, zaktualizujemy tę politykę i opiszemy, jakie dane do niego
-trafiają.
-
 ## Jak długo przechowujemy dane
 
 - Dane konta i zsynchronizowane dane — do usunięcia konta.
 - Dane badania — do wycofania zgody, najpóźniej do 31 grudnia 2027 r.
+- Dane techniczne pośrednika AI — do końca badania, 31 grudnia 2027 r.
 - Dane tylko na urządzeniu — do ich usunięcia albo odinstalowania
   aplikacji.
 
